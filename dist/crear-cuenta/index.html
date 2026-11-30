@@ -85,7 +85,7 @@
   <div id="checkout" hidden></div>
 </div></section>
 <script type="module">
-const CFG = {"activo": true, "rcKey": "pdl_GenDDooikbTVxhZdTAwiWSyAwhYM", "ent": "acceso", "fb": {"apiKey": "AIzaSyBKMmf-LA-4OIAfi2ptCiemva7AEDE2ego", "authDomain": "buildup-40951.firebaseapp.com", "projectId": "buildup-40951", "appId": "1:869364925842:web:d78fc11ef48bf437ce2d4b"}, "desc": {"mensual": "BUILD", "anual": "BUILDANUAL"}, "descv": {"mensual": "VUELVE"}, "descc": {"mensual": "CYBER", "anual": "CYBERANUAL"}, "ofertas": {"cyber": {"cinta": "Cyber Monday · 40% menos", "anual": {"antes": "$179.99", "ahora": "$107.99", "detalle": "El primer año. Luego $179.99 al año."}, "mensual": {"antes": "$24.99", "ahora": "$12.49", "detalle": "Los 3 primeros meses. Luego $24.99 al mes."}}, "vuelve": {"cinta": "50% menos", "mensual": {"antes": "$24.99", "ahora": "$12.49", "detalle": "Los 3 primeros meses. Luego $24.99 al mes."}}}, "terminos": "/legal/terminos/"};
+const CFG = {"activo": true, "rcKey": "pdl_GenDDooikbTVxhZdTAwiWSyAwhYM", "ent": "acceso", "fb": {"apiKey": "AIzaSyBKMmf-LA-4OIAfi2ptCiemva7AEDE2ego", "authDomain": "buildup-40951.firebaseapp.com", "projectId": "buildup-40951", "appId": "1:869364925842:web:d78fc11ef48bf437ce2d4b"}, "desc": {"mensual": "BUILD", "anual": "BUILDANUAL"}, "descv": {"mensual": "VUELVE"}, "descc": {"mensual": "CYBER", "anual": "CYBERANUAL"}, "ofertas": {"cyber": {"hasta": "2026-12-02T04:59:00Z", "cinta": "Cyber Monday · 40% menos", "anual": {"antes": "$179.99", "ahora": "$107.99", "detalle": "El primer año. Luego $179.99 al año."}, "mensual": {"antes": "$24.99", "ahora": "$12.49", "detalle": "Los 3 primeros meses. Luego $24.99 al mes."}}, "vuelve": {"cinta": "50% menos", "mensual": {"antes": "$24.99", "ahora": "$12.49", "detalle": "Los 3 primeros meses. Luego $24.99 al mes."}}}, "terminos": "/legal/terminos/"};
 const qsPrueba = new URLSearchParams(location.search).get("pago") === "prueba";
 if (qsPrueba) { try { sessionStorage.setItem("bu_prueba", String(Date.now())); } catch (_) {} }
 let pruebaGuardada = false;
@@ -121,7 +121,15 @@ try {
   cyberGuardado = !!gc && Date.now() - Number(gc) < 6 * 60 * 60 * 1000;
   if (gc && !cyberGuardado) sessionStorage.removeItem("bu_cyber");
 } catch (_) {}
-const cyber = qsCyber || cyberGuardado;
+// Una oferta con fecha deja de valer sola cuando pasa, sin tocar nada.
+function ofertaVigente(clave) {
+  const of = (CFG.ofertas || {})[clave];
+  if (!of) return false;
+  if (!of.hasta) return true;
+  const fin = Date.parse(of.hasta);
+  return !fin || Date.now() < fin;
+}
+const cyber = (qsCyber || cyberGuardado) && ofertaVigente("cyber");
 const vuelve = !fundadora && !cyber && (qsVuelve || vuelveGuardada);
 const activo = CFG.activo || modoPrueba;
 if (modoPrueba && !CFG.activo) {

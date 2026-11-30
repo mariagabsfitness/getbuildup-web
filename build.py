@@ -703,7 +703,15 @@ try {
   cyberGuardado = !!gc && Date.now() - Number(gc) < 6 * 60 * 60 * 1000;
   if (gc && !cyberGuardado) sessionStorage.removeItem("bu_cyber");
 } catch (_) {}
-const cyber = qsCyber || cyberGuardado;
+// Una oferta con fecha deja de valer sola cuando pasa, sin tocar nada.
+function ofertaVigente(clave) {
+  const of = (CFG.ofertas || {})[clave];
+  if (!of) return false;
+  if (!of.hasta) return true;
+  const fin = Date.parse(of.hasta);
+  return !fin || Date.now() < fin;
+}
+const cyber = (qsCyber || cyberGuardado) && ofertaVigente("cyber");
 const vuelve = !fundadora && !cyber && (qsVuelve || vuelveGuardada);
 const activo = CFG.activo || modoPrueba;
 if (modoPrueba && !CFG.activo) {

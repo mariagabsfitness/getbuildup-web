@@ -61,6 +61,18 @@ No se edita `dist/` a mano. El flujo es:
 - Si el código fallara, el pago se reintenta solo sin descuento, para que nadie
   se quede sin poder pagar
 
+### Cyber Monday 2026
+
+- Códigos en Paddle: `CYBER` (mensual, 50 % los 3 primeros meses) y
+  `CYBERANUAL` (anual, 40 % el primer año). Caducan el 1 de diciembre a
+  medianoche de Miami.
+- Enlace: `getbuildup.app/crear-cuenta/?cyber=1`
+- `PAGO["ofertas"]["cyber"]` es lo que se ve en las tarjetas: precio tachado,
+  precio nuevo y cuánto dura. La fecha de `hasta` tiene que ser **la misma**
+  que la de los códigos en Paddle: pasada esa hora la web vuelve sola a los
+  precios normales y deja de mandar el código.
+- Campaña enviada a 1.046 contactos el 30 de noviembre.
+
 ### Precios
 
 | | Normal | Fundadora |

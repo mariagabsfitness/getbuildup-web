@@ -68,6 +68,10 @@ PAGO = {
     # una oferta. Sin esto el descuento solo aparecia en letra pequena.
     "ofertas": {
         "cyber": {
+            # Misma fecha que tienen los codigos en Paddle: el 1 de diciembre
+            # a medianoche de Miami. Pasada esa hora la web deja de ensenar
+            # la oferta y deja de mandar el codigo.
+            "hasta": "2026-12-02T04:59:00Z",
             "cinta": "Cyber Monday \u00b7 40% menos",
             "anual": {"antes": "$179.99", "ahora": "$107.99",
                       "detalle": "El primer a\u00f1o. Luego $179.99 al a\u00f1o."},
