@@ -560,16 +560,16 @@ def page_nutricion():
   <div class="phones hscroll" style="margin-top:52px">
     <div class="pcol">%s<h3>1 · Tu objetivo</h3><p>Perder grasa, definición muscular o superávit calórico moderado.</p></div>
     <div class="pcol">%s<h3>2 · Tus macros</h3><p>Calculamos tus calorías y macros personalizados según tus datos.</p></div>
-    <div class="pcol">%s<h3>3 · Registra</h3><p>Alimentos sueltos, una receta o tu comida personalizada. Como te quede más fácil.</p></div>
+    <div class="pcol">%s<h3>3 · Registra</h3><p>Alimentos sueltos, una receta, tu propio plato o escaneando un código de barras.</p></div>
     <div class="pcol">%s<h3>4 · Sigue tu día</h3><p>Mira cuánto te queda de cada macro y cierra el día completo.</p></div>
   </div>
   <div class="center" style="margin-top:44px"><a href="/crear-cuenta/" class="btn">Empieza %d días gratis</a></div>
 </div></section>
 <section class="section wash"><div class="wrap">
   <p class="section-kicker">Tu nutrición, a tu manera</p>
-  <h2 class="h-section">Tres formas de registrar tus comidas</h2>
-  <p class="lede center" style="margin-top:18px">Registra como te resulte más fácil ese día. Las tres suman a los mismos macros.</p>
-  <div class="ways three hscroll" style="margin-top:46px">
+  <h2 class="h-section">Cuatro formas de registrar tus comidas</h2>
+  <p class="lede center" style="margin-top:18px">Registra como te resulte más fácil ese día. Las cuatro suman a los mismos macros.</p>
+  <div class="ways hscroll" style="margin-top:46px">
     <a class="way zoom" href="/crear-cuenta/">
       <div class="thumb">%s</div><h3>Alimentos individuales</h3>
       <p>Busca cualquier alimento en la biblioteca de SmartFuel, elige la porción y los macros se calculan solos.</p>
@@ -578,10 +578,14 @@ def page_nutricion():
       <div class="thumb">%s</div><h3>Desde una receta</h3>
       <p>Elige una receta de la biblioteca y agrégala a tu día con sus calorías y macros ya calculados.</p>
       <span class="arrow">Explorar <span>→</span></span></a>
-    <div class="way soon" aria-disabled="true">
-      <div class="thumb">%s<span class="lock"><span>&#128274;</span></span></div><h3>Comida personalizada</h3>
-      <p>¿Comiste algo que no está en la app? Agrégalo manualmente con su foto y sus macros y guárdalo para después.</p>
-      <span class="soonpill">Próximamente</span></div>
+    <a class="way zoom" href="/crear-cuenta/">
+      <div class="thumb">%s</div><h3>Tu propio plato</h3>
+      <p>¿Comiste algo que no está en la app? Créalo tú con sus ingredientes y sus macros, y queda guardado para la próxima vez.</p>
+      <span class="arrow">Explorar <span>→</span></span></a>
+    <a class="way zoom" href="/crear-cuenta/">
+      <div class="thumb">%s</div><h3>Escanea el código de barras</h3>
+      <p>Apunta al código de cualquier producto envasado y entra solo, con sus calorías y macros. Sin buscar ni escribir nada.</p>
+      <span class="arrow">Explorar <span>→</span></span></a>
   </div>
 </div></section>
 <section class="section"><div class="wrap" style="max-width:760px">
@@ -605,7 +609,7 @@ def page_nutricion():
          media("Tus macros en SmartFuel", False, "nutri-paso-2"),
          media("Registrar una comida en SmartFuel", False, "nutri-paso-3"),
          media("Seguimiento del día en SmartFuel", False, "nutri-paso-4"), P["prueba_dias"],
-         media("Buscador de alimentos", False, "nutricion-alimentos"), media("Receta lista", False, "nutricion-receta"), media("Plato casero", False, "nutricion-personalizada"),
+         media("Buscador de alimentos", False, "nutricion-alimentos"), media("Receta lista", False, "nutricion-receta"), media("Plato casero", False, "nutricion-personalizada"), media("Escaner de codigo de barras", False, "nutricion-escaner"),
          vistazo(), member_band(False))
 
 def page_comunidad():

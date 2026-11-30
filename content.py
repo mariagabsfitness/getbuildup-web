@@ -338,7 +338,7 @@ FAQS = [
     ("Soy principiante, ¿por dónde empiezo?",
      "Dentro de la app hay una guía rápida que te recomienda el programa según tus objetivos, tu nivel y los días que puedas entrenar."),
     ("¿La nutrición está incluida?",
-     "Sí. SmartFuel viene incluido: cálculo de tus calorías y macros, plan de alimentación, recetario completo y el registro diario de comidas."),
+     "Sí. SmartFuel viene incluido: cálculo de tus calorías y macros, plan de alimentación, recetario completo y el registro diario de comidas, con buscador de alimentos, escáner de código de barras y tus propios platos."),
     ("¿Puedo cancelar cuando quiera?",
      "Sí. Empiezas con 7 días gratis y cancelas cuando quieras desde tu cuenta."),
 ]
