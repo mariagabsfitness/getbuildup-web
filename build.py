@@ -580,7 +580,7 @@ def page_nutricion():
       <span class="arrow">Explorar <span>→</span></span></a>
     <a class="way zoom" href="/crear-cuenta/">
       <div class="thumb">%s</div><h3>Tu propio plato</h3>
-      <p>Arma tu plato con los alimentos de la biblioteca. Al guardarlo, sus calorías y macros ya están calculados, y lo tienes listo para la próxima vez.</p>
+      <p>Arma tu plato con los alimentos de la biblioteca y guárdalo. Sus calorías y macros se calculan solos, y lo tienes listo para la próxima vez.</p>
       <span class="arrow">Explorar <span>→</span></span></a>
     <a class="way zoom" href="/crear-cuenta/">
       <div class="thumb">%s</div><h3>Escanea el código de barras</h3>
