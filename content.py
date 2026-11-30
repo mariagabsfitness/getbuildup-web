@@ -58,6 +58,12 @@ PAGO = {
     "descuentos_vuelve": {
         "mensual": "VUELVE",
     },
+    # Cyber Monday 2026. Caducan solos en Paddle el 1 de diciembre a
+    # medianoche de Miami (.../crear-cuenta/?cyber=1).
+    "descuentos_cyber": {
+        "mensual": "CYBER",
+        "anual": "CYBERANUAL",
+    },
     "firebase": {
         "apiKey": "AIzaSyBKMmf-LA-4OIAfi2ptCiemva7AEDE2ego",
         "authDomain": "buildup-40951.firebaseapp.com",

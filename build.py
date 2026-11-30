@@ -647,6 +647,7 @@ def cfg_json():
         "fb": C.PAGO["firebase"],
         "desc": C.PAGO["descuentos"],
         "descv": C.PAGO["descuentos_vuelve"],
+        "descc": C.PAGO["descuentos_cyber"],
         "terminos": C.legal_url("terminos"),
     }, ensure_ascii=False)
 
@@ -659,6 +660,7 @@ def script_pago():
         "fb": C.PAGO["firebase"],
         "desc": C.PAGO["descuentos"],
         "descv": C.PAGO["descuentos_vuelve"],
+        "descc": C.PAGO["descuentos_cyber"],
         "terminos": C.legal_url("terminos"),
     }, ensure_ascii=False)
     return """
@@ -691,7 +693,16 @@ try {
   vuelveGuardada = !!gv && Date.now() - Number(gv) < 6 * 60 * 60 * 1000;
   if (gv && !vuelveGuardada) sessionStorage.removeItem("bu_vuelve");
 } catch (_) {}
-const vuelve = !fundadora && (qsVuelve || vuelveGuardada);
+const qsCyber = new URLSearchParams(location.search).get("cyber") === "1";
+if (qsCyber) { try { sessionStorage.setItem("bu_cyber", String(Date.now())); } catch (_) {} }
+let cyberGuardado = false;
+try {
+  const gc = sessionStorage.getItem("bu_cyber");
+  cyberGuardado = !!gc && Date.now() - Number(gc) < 6 * 60 * 60 * 1000;
+  if (gc && !cyberGuardado) sessionStorage.removeItem("bu_cyber");
+} catch (_) {}
+const cyber = qsCyber || cyberGuardado;
+const vuelve = !fundadora && !cyber && (qsVuelve || vuelveGuardada);
 const activo = CFG.activo || modoPrueba;
 if (modoPrueba && !CFG.activo) {
   const bandera = document.createElement("div");
@@ -708,6 +719,8 @@ const notaFund = document.getElementById("nota-fundadora");
 if (notaFund) notaFund.hidden = !fundadora;
 const notaVuelve = document.getElementById("nota-vuelve");
 if (notaVuelve) notaVuelve.hidden = !vuelve;
+const notaCyber = document.getElementById("nota-cyber");
+if (notaCyber) notaCyber.hidden = !cyber;
 const bloqueAlta = document.getElementById("alta-web");
 const bloqueDescarga = document.getElementById("descarga-app");
 if (bloqueAlta && bloqueDescarga) { bloqueAlta.hidden = !activo; bloqueDescarga.hidden = activo; }
@@ -884,7 +897,9 @@ if (boton) {
           }
         }, 9000);
         diag("6 llamando a purchase()");
-        const codigo = fundadora
+        const codigo = cyber
+          ? (CFG.descc || {})[planSel()]
+          : fundadora
           ? (CFG.desc || {})[planSel()]
           : vuelve
           ? (CFG.descv || {})[planSel()]
@@ -979,6 +994,7 @@ def page_crear_cuenta():
         <div><div class="mini">Cancela cuando quieras</div><div class="nm">Mensual</div><div class="pr">%s %s</div><div class="rn">%s</div></div>
         <span class="dot"></span></div>
       <p class="hint" id="nota-fundadora" hidden style="margin-top:14px;color:var(--ink)"><b>★ Precio de fundadora aplicado</b> — 25%% de descuento. Lo verás en el resumen del pago.</p>
+      <p class="hint" id="nota-cyber" hidden style="margin-top:14px;color:var(--ink)"><b>★ Cyber Monday aplicado</b> — 40%% de descuento el primer año o 50%% los 3 primeros meses. Lo verás en el resumen del pago.</p>
       <p class="hint" id="nota-vuelve" hidden style="margin-top:14px;color:var(--ink)"><b>★ Descuento de bienvenida de vuelta</b> — 50%% los 3 primeros meses en el plan mensual. Lo verás en el resumen del pago.</p>
       <div class="summary">
         <div class="big"><span>Hoy pagas</span><b>$0.00</b></div>
@@ -1397,6 +1413,7 @@ def plantilla_correo():
         "primeras": "correo-primeras.html",
         "cancelacion": "correo-cancelacion.html",
         "clave": "correo-clave.html",
+        "cyber": "correo-cyber.html",
     }
     datos = {}
     for clave, arch in sorted(nombres.items()):
