@@ -648,6 +648,7 @@ def cfg_json():
         "desc": C.PAGO["descuentos"],
         "descv": C.PAGO["descuentos_vuelve"],
         "descc": C.PAGO["descuentos_cyber"],
+        "ofertas": C.PAGO["ofertas"],
         "terminos": C.legal_url("terminos"),
     }, ensure_ascii=False)
 
@@ -661,6 +662,7 @@ def script_pago():
         "desc": C.PAGO["descuentos"],
         "descv": C.PAGO["descuentos_vuelve"],
         "descc": C.PAGO["descuentos_cyber"],
+        "ofertas": C.PAGO["ofertas"],
         "terminos": C.legal_url("terminos"),
     }, ensure_ascii=False)
     return """
@@ -721,6 +723,35 @@ const notaVuelve = document.getElementById("nota-vuelve");
 if (notaVuelve) notaVuelve.hidden = !vuelve;
 const notaCyber = document.getElementById("nota-cyber");
 if (notaCyber) notaCyber.hidden = !cyber;
+
+// Pintar la oferta en las tarjetas: el precio de siempre tachado y el nuevo
+// al lado, para que se vea nada mas entrar sin tener que leer la letra chica.
+function pintarOferta(clave) {
+  const of = (CFG.ofertas || {})[clave];
+  if (!of) return;
+  document.querySelectorAll(".plan").forEach((tarjeta) => {
+    const datos = of[tarjeta.dataset.plan];
+    if (!datos) return;
+    const pr = tarjeta.querySelector(".pr");
+    const rn = tarjeta.querySelector(".rn");
+    if (pr) {
+      pr.innerHTML =
+        '<s style="opacity:.4;font-weight:400">' + datos.antes + "</s> " + datos.ahora;
+    }
+    if (rn) rn.textContent = datos.detalle;
+    const cinta = tarjeta.querySelector(".ribbon");
+    if (cinta && of.cinta) cinta.textContent = of.cinta;
+    tarjeta.dataset.price =
+      datos.ahora + (tarjeta.dataset.plan === "mensual" ? " al mes" : " al a\u00f1o");
+  });
+  const resumen = document.querySelector("[data-after]");
+  const elegida = document.querySelector(".plan.sel");
+  if (resumen && elegida && elegida.dataset.price) {
+    resumen.textContent = elegida.dataset.price;
+  }
+}
+if (cyber) pintarOferta("cyber");
+else if (vuelve) pintarOferta("vuelve");
 const bloqueAlta = document.getElementById("alta-web");
 const bloqueDescarga = document.getElementById("descarga-app");
 if (bloqueAlta && bloqueDescarga) { bloqueAlta.hidden = !activo; bloqueDescarga.hidden = activo; }

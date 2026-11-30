@@ -85,7 +85,7 @@
   <div id="checkout" hidden></div>
 </div></section>
 <script type="module">
-const CFG = {"activo": true, "rcKey": "pdl_GenDDooikbTVxhZdTAwiWSyAwhYM", "ent": "acceso", "fb": {"apiKey": "AIzaSyBKMmf-LA-4OIAfi2ptCiemva7AEDE2ego", "authDomain": "buildup-40951.firebaseapp.com", "projectId": "buildup-40951", "appId": "1:869364925842:web:d78fc11ef48bf437ce2d4b"}, "desc": {"mensual": "BUILD", "anual": "BUILDANUAL"}, "descv": {"mensual": "VUELVE"}, "descc": {"mensual": "CYBER", "anual": "CYBERANUAL"}, "terminos": "/legal/terminos/"};
+const CFG = {"activo": true, "rcKey": "pdl_GenDDooikbTVxhZdTAwiWSyAwhYM", "ent": "acceso", "fb": {"apiKey": "AIzaSyBKMmf-LA-4OIAfi2ptCiemva7AEDE2ego", "authDomain": "buildup-40951.firebaseapp.com", "projectId": "buildup-40951", "appId": "1:869364925842:web:d78fc11ef48bf437ce2d4b"}, "desc": {"mensual": "BUILD", "anual": "BUILDANUAL"}, "descv": {"mensual": "VUELVE"}, "descc": {"mensual": "CYBER", "anual": "CYBERANUAL"}, "ofertas": {"cyber": {"cinta": "Cyber Monday · 40% menos", "anual": {"antes": "$179.99", "ahora": "$107.99", "detalle": "El primer año. Luego $179.99 al año."}, "mensual": {"antes": "$24.99", "ahora": "$12.49", "detalle": "Los 3 primeros meses. Luego $24.99 al mes."}}, "vuelve": {"cinta": "50% menos", "mensual": {"antes": "$24.99", "ahora": "$12.49", "detalle": "Los 3 primeros meses. Luego $24.99 al mes."}}}, "terminos": "/legal/terminos/"};
 const qsPrueba = new URLSearchParams(location.search).get("pago") === "prueba";
 if (qsPrueba) { try { sessionStorage.setItem("bu_prueba", String(Date.now())); } catch (_) {} }
 let pruebaGuardada = false;
@@ -141,6 +141,35 @@ const notaVuelve = document.getElementById("nota-vuelve");
 if (notaVuelve) notaVuelve.hidden = !vuelve;
 const notaCyber = document.getElementById("nota-cyber");
 if (notaCyber) notaCyber.hidden = !cyber;
+
+// Pintar la oferta en las tarjetas: el precio de siempre tachado y el nuevo
+// al lado, para que se vea nada mas entrar sin tener que leer la letra chica.
+function pintarOferta(clave) {
+  const of = (CFG.ofertas || {})[clave];
+  if (!of) return;
+  document.querySelectorAll(".plan").forEach((tarjeta) => {
+    const datos = of[tarjeta.dataset.plan];
+    if (!datos) return;
+    const pr = tarjeta.querySelector(".pr");
+    const rn = tarjeta.querySelector(".rn");
+    if (pr) {
+      pr.innerHTML =
+        '<s style="opacity:.4;font-weight:400">' + datos.antes + "</s> " + datos.ahora;
+    }
+    if (rn) rn.textContent = datos.detalle;
+    const cinta = tarjeta.querySelector(".ribbon");
+    if (cinta && of.cinta) cinta.textContent = of.cinta;
+    tarjeta.dataset.price =
+      datos.ahora + (tarjeta.dataset.plan === "mensual" ? " al mes" : " al año");
+  });
+  const resumen = document.querySelector("[data-after]");
+  const elegida = document.querySelector(".plan.sel");
+  if (resumen && elegida && elegida.dataset.price) {
+    resumen.textContent = elegida.dataset.price;
+  }
+}
+if (cyber) pintarOferta("cyber");
+else if (vuelve) pintarOferta("vuelve");
 const bloqueAlta = document.getElementById("alta-web");
 const bloqueDescarga = document.getElementById("descarga-app");
 if (bloqueAlta && bloqueDescarga) { bloqueAlta.hidden = !activo; bloqueDescarga.hidden = activo; }

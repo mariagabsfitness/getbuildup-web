@@ -64,6 +64,22 @@ PAGO = {
         "mensual": "CYBER",
         "anual": "CYBERANUAL",
     },
+    # Lo que se ve en las tarjetas de precio cuando se entra por el enlace de
+    # una oferta. Sin esto el descuento solo aparecia en letra pequena.
+    "ofertas": {
+        "cyber": {
+            "cinta": "Cyber Monday \u00b7 40% menos",
+            "anual": {"antes": "$179.99", "ahora": "$107.99",
+                      "detalle": "El primer a\u00f1o. Luego $179.99 al a\u00f1o."},
+            "mensual": {"antes": "$24.99", "ahora": "$12.49",
+                        "detalle": "Los 3 primeros meses. Luego $24.99 al mes."},
+        },
+        "vuelve": {
+            "cinta": "50% menos",
+            "mensual": {"antes": "$24.99", "ahora": "$12.49",
+                        "detalle": "Los 3 primeros meses. Luego $24.99 al mes."},
+        },
+    },
     "firebase": {
         "apiKey": "AIzaSyBKMmf-LA-4OIAfi2ptCiemva7AEDE2ego",
         "authDomain": "buildup-40951.firebaseapp.com",
