@@ -43,7 +43,14 @@ SITE = {
 # Cuando Paddle apruebe la cuenta de produccion, se cambia rc_api_key por la
 # clave de produccion y se pone activo=True. Nada mas cambia.
 PAGO = {
-    "activo": True,
+    # 3 de diciembre de 2026: Paddle cerro la cuenta y el cobro de la web dejo
+    # de funcionar (error 8101 de Paddle). Mientras se resuelve, activo=False
+    # hace que /crear-cuenta/ ensene los botones de App Store y Google Play en
+    # vez del formulario, y la gente se suscribe dentro de la app.
+    # Para probar el cobro de la web sin ensenarlo a nadie:
+    #   https://getbuildup.app/crear-cuenta/?pago=prueba
+    # Cuando Paddle lo arregle, se vuelve a poner True. Nada mas cambia.
+    "activo": False,
     "rc_api_key": "pdl_GenDDooikbTVxhZdTAwiWSyAwhYM",   # produccion
     "entitlement": "acceso",
     # Codigos de Paddle para el precio de fundadora. Se aplican solos cuando
